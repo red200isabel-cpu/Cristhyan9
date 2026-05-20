@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo das Bandeiras</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2d2d50);
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 40px;
+    }
+
+    .game-box {
+      background: #2b2b45;
+      max-width: 600px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    img {
+      width: 280px;
+      height: 180px;
+      border-radius: 10px;
+      border: 4px solid white;
+      margin-bottom: 20px;
+    }
+
+    .options button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #4caf50;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .options button:hover {
+      background: #43a047;
+      transform: scale(1.02);
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    #score {
+      margin-top: 10px;
+      font-size: 22px;
+    }
+
+    .next-btn {
+      margin-top: 20px;
+      background: #2196f3;
+    }
+
+    .next-btn:hover {
+      background: #1976d2;
+    }
+
+    #question-number {
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🌍 Jogo das Bandeiras</h1>
+
+<div class="game-box">
+
+  <div id="question-number"></div>
+
+  <img id="flag" src="" alt="Bandeira">
+
+  <div class="options">
+    <button onclick="checkAnswer(this)"></button>
+    <button onclick="checkAnswer(this)"></button>
+    <button onclick="checkAnswer(this)"></button>
+    <button onclick="checkAnswer(this)"></button>
+  </div>
+
+  <div id="result"></div>
+  <div id="score">Pontos: 0</div>
+
+  <button class="next-btn" onclick="nextQuestion()">
+    Próxima Bandeira
+  </button>
+
+</div>
+
+<script>
+const flags = [
+  {
+    country: "Brasil",
+    image: "https://flagcdn.com/w320/br.png",
+    options: ["Brasil", "Argentina", "Portugal", "México"]
+  },
+  {
+    country: "Japão",
+    image: "https://flagcdn.com/w320/jp.png",
+    options: ["China", "Japão", "Coreia do Sul", "Tailândia"]
+  },
+  {
+    country: "Canadá",
+    image: "https://flagcdn.com/w320/ca.png",
+    options: ["Estados Unidos", "Canadá", "França", "Inglaterra"]
+  },
+  {
+    country: "Alemanha",
+    image: "https://flagcdn.com/w320/de.png",
+    options: ["Bélgica", "Holanda", "Alemanha", "Áustria"]
+  },
+  {
+    country: "França",
+    image: "https://flagcdn.com/w320/fr.png",
+    options: ["Itália", "Irlanda", "França", "Rússia"]
+  },
+  {
+    country: "Argentina",
+    image: "https://flagcdn.com/w320/ar.png",
+    options: ["Uruguai", "Chile", "Argentina", "Paraguai"]
+  },
+  {
+    country: "Portugal",
+    image: "https://flagcdn.com/w320/pt.png",
+    options: ["Portugal", "Espanha", "México", "Itália"]
+  },
+  {
+    country: "Estados Unidos",
+    image: "https://flagcdn.com/w320/us.png",
+    options: ["Austrália", "Estados Unidos", "Reino Unido", "Canadá"]
+  },
+  {
+    country: "Itália",
+    image: "https://flagcdn.com/w320/it.png",
+    options: ["França", "Hungria", "Itália", "México"]
+  },
+  {
+    country: "México",
+    image: "https://flagcdn.com/w320/mx.png",
+    options: ["México", "Portugal", "Brasil", "Espanha"]
+  },
+  {
+    country: "China",
+    image: "https://flagcdn.com/w320/cn.png",
+    options: ["Vietnã", "China", "Coreia do Norte", "Japão"]
+  },
+  {
+    country: "Rússia",
+    image: "https://flagcdn.com/w320/ru.png",
+    options: ["Sérvia", "Holanda", "Rússia", "França"]
+  }
+];
+
+let current = 0;
+let score = 0;
+
+const flagImg = document.getElementById("flag");
+const buttons = document.querySelectorAll(".options button");
+const result = document.getElementById("result");
+const scoreText = document.getElementById("score");
+const questionNumber = document.getElementById("question-number");
+
+function loadQuestion() {
+
+  const data = flags[current];
+
+  flagImg.src = data.image;
+
+  questionNumber.textContent =
+    "Pergunta " + (current + 1) + " de " + flags.length;
+
+  buttons.forEach((btn, index) => {
+    btn.textContent = data.options[index];
+    btn.disabled = false;
+    btn.style.background = "#4caf50";
+  });
+
+  result.textContent = "";
+}
+
+function checkAnswer(button) {
+
+  const answer = button.textContent;
+  const correct = flags[current].country;
+
+  buttons.forEach(btn => {
+    btn.disabled = true;
+
+    if (btn.textContent === correct) {
+      btn.style.background = "green";
+    } else {
+      btn.style.background = "#c62828";
+    }
+  });
+
+  if (answer === correct) {
+    result.textContent = "✅ Você acertou!";
+    result.style.color = "lightgreen";
+    score++;
+  } else {
+    result.textContent = "❌ Errado! A resposta era " + correct;
+    result.style.color = "#ff5252";
+  }
+
+  scoreText.textContent = "Pontos: " + score;
+}
+
+function nextQuestion() {
+
+  current++;
+
+  if (current >= flags.length) {
+
+    alert(
+      "🎉 Fim do jogo!\n\nSua pontuação foi: "
+      + score + " de " + flags.length
+    );
+
+    current = 0;
+    score = 0;
+    scoreText.textContent = "Pontos: 0";
+  }
+
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
